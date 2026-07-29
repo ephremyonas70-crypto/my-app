@@ -1,0 +1,150 @@
+﻿ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 4:09 PM]
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የሪፈራል መተግበሪያ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .card {
+            background: #eef2f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            color: #27ae60;
+            font-size: 24px;
+        }
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .ref-box {
+            display: none;
+            margin-top: 20px;
+            word-break: break-all;
+        }
+        .ref-link {
+            background: #fff8e1;
+            padding: 10px;
+            border: 1px dashed #f39c12;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #d35400;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>የሪፈራል ፕሮግራም</h2>
+    <p>በጓደኞችዎ መጋበዣ ሊንክ ይግቡ ወይም የራስዎን ሊንክ በማጋራት ነጥብ ይሰብስቡ!</p>
+
+    <!-- የነጥብ ማሳያ -->
+    <div class="card">
+        <span>የእርስዎ ነጥብ፦</span>
+        <h3 id="userPoints">0</h3>
+    </div>
+
+    <!-- የመመዝገቢያ ፎርም -->
+    <form id="regForm">
+        <input type="text" id="username" placeholder="ሙሉ ስም" required>
+        <input type="email" id="email" placeholder="ኢሜይል" required>
+        <input type="text" id="refCodeInput" placeholder="የሪፈራል ኮድ (ካለዎት)">
+        <button type="submit">ተመዝገብ</button>
+    </form>
+
+    <!-- የሪፈራል ሊንክ ማሳያ -->
+    <div class="ref-box" id="refBox">
+        <p>የእርስዎ የመጋበዣ ሊንክ፦</p>
+        <div class="ref-link" id="myRefLink"></div>
+    </div>
+</div>
+
+<script>
+    // ከURL ላይ የሪፈራል ኮድ ማጣራት (?r=code)
+    const urlParams = new URLSearchParams(window.location.search);
+    const refFromUrl = urlParams.get('r');
+    if (refFromUrl) {
+        document.getElementById('refCodeInput').value = refFromUrl;
+    }
+
+    // የምዝገባ ክስተት
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // የዘፈቀደ የሪፈራል ኮድ ማፍለቅ
+        const randomCode = Math.random().toString(36).substring(2, 8);
+        const baseUrl = window.location.href.split('?')[0];
+        const generatedLink = baseUrl + '?r=' + randomCode;
+
+        // የሪፈራል ኮድ ካለው ነጥብ መጨመር
+        let points = 50; // ለመመዝገብ የሚሰጥ ነጥብ
+        const enteredRef = document.getElementById('refCodeInput').value;
+        if (enteredRef) {
+            points += 20; // በሌላ ሰው ሊንክ ስለገባ ተጨማሪ ነጥብ
+        }
+
+ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 4:09 PM]
+// ውጤቱን በገጹ ላይ ማሳየት
+        document.getElementById('userPoints').innerText = points;
+        document.getElementById('myRefLink').innerText = generatedLink;
+        document.getElementById('refBox').style.display = 'block';
+        document.getElementById('regForm').style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
