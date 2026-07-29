@@ -64,9 +64,8 @@
     }
   </style>
 
-  <!-- Firebase Scripts (v9 Compatibility Mode) -->
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 </head>
 <body>
 
@@ -81,7 +80,7 @@
     <input type="email" id="email" placeholder="ኢሜይል" required>
     <input type="text" id="refCode" placeholder="የሪፈራል ኮድ (ካለዎት)">
 
-    <button onclick="registerUser()">ተመዝገብ</button>
+    <button type="button" onclick="registerUser()">ተመዝገብ</button>
 
     <div class="link-box" id="linkBox">
       <p style="margin: 0; font-weight: bold; color: #333;">የእርስዎ የመጋበዣ ሊንክ፦</p>
@@ -90,8 +89,7 @@
   </div>
 
   <script>
-    // 1. የ Firebase ውቅር (ከስክሪንሹትህ የተወሰደ)
-    const firebaseConfig = {
+    var firebaseConfig = {
       apiKey: "AIzaSyAeTuLyNyAjEJSSobjtm6iFcP8gbMdRtCQ",
       authDomain: "my-app-911c1.firebaseapp.com",
       databaseURL: "https://my-app-911c1-default-rtdb.firebaseio.com",
@@ -102,55 +100,48 @@
       measurementId: "G-0Q787M9GB3"
     };
 
-    // Firebase ማስመር
     firebase.initializeApp(firebaseConfig);
-    const database = firebase.database();
+    var database = firebase.database();
 
-    // ከ URL የሪፈራል ኮድ ካለ መውሰድ
-    const urlParams = new URLSearchParams(window.location.search);
-    const refFromUrl = urlParams.get('ref');
+    var urlParams = new URLSearchParams(window.location.search);
+    var refFromUrl = urlParams.get('ref');
     if (refFromUrl) {
       document.getElementById('refCode').value = refFromUrl;
     }
 
     function registerUser() {
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const refCode = document.getElementById('refCode').value.trim();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var refCode = document.getElementById('refCode').value.trim();
 
       if (!name || !email) {
         alert("እባክዎን ስም እና ኢሜይል ያስገቡ!");
         return;
       }
 
-      // ልዩ የሪፈራል አይዲ መፍጠር
-      const userId = "USER_" + Math.random().toString(36).substring(2, 9).toUpperCase();
+      var userId = "USER_" + Math.random().toString(36).substring(2, 9).toUpperCase();
 
-      // የመረጃ ቋት (Firebase Database) ላይ ማስቀመጥ
       database.ref('users/' + userId).set({
         name: name,
         email: email,
-
-ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 6:03 PM]
-referredBy: refCode || "None",
+        referredBy: refCode || "None",
         points: 50,
         createdAt: new Date().toISOString()
-      }).then(() => {
-        // የጋበዘውን ሰው ነጥብ መጨመር (ካለ)
+      }).then(function() {
         if (refCode) {
-          database.ref('users/' + refCode + '/points').transaction((currentPoints) => {
+          database.ref('users/' + refCode + '/points').transaction(function(currentPoints) {
             return (currentPoints || 0) + 20;
           });
         }
 
-        // ገጹ ላይ ማሳየት
-        document.getElementById('score').innerText = "50";
-        const myLink = window.location.origin + window.location.pathname + "?ref=" + userId;
+ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 6:25 PM]
+document.getElementById('score').innerText = "50";
+        var myLink = window.location.origin + window.location.pathname + "?ref=" + userId;
         document.getElementById('userLink').innerText = myLink;
         document.getElementById('linkBox').style.display = "block";
 
-        alert("በተካካይ ተመዝግበዋል! መረጃዎ በቋሚነት ተይዟል።");
-      }).catch((error) => {
+        alert("በተሳካ ሁኔታ ተመዝግበዋል! መረጃዎ በቋሚነት ተይዟል።");
+      }).catch(function(error) {
         alert("ስህተት ተፈጥሯል፦ " + error.message);
       });
     }
