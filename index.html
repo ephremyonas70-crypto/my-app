@@ -1,150 +1,160 @@
-﻿ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 4:09 PM]
 <!DOCTYPE html>
 <html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>የሪፈራል መተግበሪያ</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: #f4f7f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 450px;
-            width: 100%;
-            text-align: center;
-        }
-        h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-        p {
-            color: #666;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        .card {
-            background: #eef2f5;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .card h3 {
-            color: #27ae60;
-            font-size: 24px;
-        }
-        input[type="text"], input[type="email"] {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            outline: none;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        button:hover {
-            background-color: #219150;
-        }
-        .ref-box {
-            display: none;
-            margin-top: 20px;
-            word-break: break-all;
-        }
-        .ref-link {
-            background: #fff8e1;
-            padding: 10px;
-            border: 1px dashed #f39c12;
-            border-radius: 6px;
-            font-weight: bold;
-            color: #d35400;
-            margin-top: 8px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የሪፈራል ፕሮግራም</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+    }
+    h2 { color: #333; margin-bottom: 5px; }
+    p { color: #666; font-size: 14px; }
+    .points {
+      font-size: 28px;
+      font-weight: bold;
+      color: #27ae60;
+      margin: 15px 0;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    button:hover { background-color: #27ae60; }
+    .link-box {
+      margin-top: 15px;
+      padding: 10px;
+      background: #eef9f1;
+      border: 1px dashed #2ecc71;
+      border-radius: 6px;
+      word-break: break-all;
+      display: none;
+    }
+  </style>
+
+  <!-- Firebase Scripts (v9 Compatibility Mode) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 </head>
 <body>
 
-<div class="container">
+  <div class="card">
     <h2>የሪፈራል ፕሮግራም</h2>
-    <p>በጓደኞችዎ መጋበዣ ሊንክ ይግቡ ወይም የራስዎን ሊንክ በማጋራት ነጥብ ይሰብስቡ!</p>
+    <p>በጓደኞችዎ መጋበዣ ሊንክ ይግቡ ወይም የራስዎን ሊንክ በማሰራጨት ነጥብ ይሰብስቡ</p>
 
-    <!-- የነጥብ ማሳያ -->
-    <div class="card">
-        <span>የእርስዎ ነጥብ፦</span>
-        <h3 id="userPoints">0</h3>
+    <div>የእርስዎ ነጥብ፦</div>
+    <div class="points" id="score">0</div>
+
+    <input type="text" id="name" placeholder="ሙሉ ስም" required>
+    <input type="email" id="email" placeholder="ኢሜይል" required>
+    <input type="text" id="refCode" placeholder="የሪፈራል ኮድ (ካለዎት)">
+
+    <button onclick="registerUser()">ተመዝገብ</button>
+
+    <div class="link-box" id="linkBox">
+      <p style="margin: 0; font-weight: bold; color: #333;">የእርስዎ የመጋበዣ ሊንክ፦</p>
+      <span id="userLink" style="color: #2980b9; font-size: 13px;"></span>
     </div>
+  </div>
 
-    <!-- የመመዝገቢያ ፎርም -->
-    <form id="regForm">
-        <input type="text" id="username" placeholder="ሙሉ ስም" required>
-        <input type="email" id="email" placeholder="ኢሜይል" required>
-        <input type="text" id="refCodeInput" placeholder="የሪፈራል ኮድ (ካለዎት)">
-        <button type="submit">ተመዝገብ</button>
-    </form>
+  <script>
+    // 1. የ Firebase ውቅር (ከስክሪንሹትህ የተወሰደ)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAeTuLyNyAjEJSSobjtm6iFcP8gbMdRtCQ",
+      authDomain: "my-app-911c1.firebaseapp.com",
+      databaseURL: "https://my-app-911c1-default-rtdb.firebaseio.com",
+      projectId: "my-app-911c1",
+      storageBucket: "my-app-911c1.firebasestorage.app",
+      messagingSenderId: "194492230534",
+      appId: "1:194492230534:web:dfe19e14fe114a20399a07",
+      measurementId: "G-0Q787M9GB3"
+    };
 
-    <!-- የሪፈራል ሊንክ ማሳያ -->
-    <div class="ref-box" id="refBox">
-        <p>የእርስዎ የመጋበዣ ሊንክ፦</p>
-        <div class="ref-link" id="myRefLink"></div>
-    </div>
-</div>
+    // Firebase ማስመር
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
 
-<script>
-    // ከURL ላይ የሪፈራል ኮድ ማጣራት (?r=code)
+    // ከ URL የሪፈራል ኮድ ካለ መውሰድ
     const urlParams = new URLSearchParams(window.location.search);
-    const refFromUrl = urlParams.get('r');
+    const refFromUrl = urlParams.get('ref');
     if (refFromUrl) {
-        document.getElementById('refCodeInput').value = refFromUrl;
+      document.getElementById('refCode').value = refFromUrl;
     }
 
-    // የምዝገባ ክስተት
-    document.getElementById('regForm').addEventListener('submit', function(e) {
-        e.preventDefault();
+    function registerUser() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const refCode = document.getElementById('refCode').value.trim();
 
-        // የዘፈቀደ የሪፈራል ኮድ ማፍለቅ
-        const randomCode = Math.random().toString(36).substring(2, 8);
-        const baseUrl = window.location.href.split('?')[0];
-        const generatedLink = baseUrl + '?r=' + randomCode;
+      if (!name || !email) {
+        alert("እባክዎን ስም እና ኢሜይል ያስገቡ!");
+        return;
+      }
 
-        // የሪፈራል ኮድ ካለው ነጥብ መጨመር
-        let points = 50; // ለመመዝገብ የሚሰጥ ነጥብ
-        const enteredRef = document.getElementById('refCodeInput').value;
-        if (enteredRef) {
-            points += 20; // በሌላ ሰው ሊንክ ስለገባ ተጨማሪ ነጥብ
+      // ልዩ የሪፈራል አይዲ መፍጠር
+      const userId = "USER_" + Math.random().toString(36).substring(2, 9).toUpperCase();
+
+      // የመረጃ ቋት (Firebase Database) ላይ ማስቀመጥ
+      database.ref('users/' + userId).set({
+        name: name,
+        email: email,
+
+ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 6:03 PM]
+referredBy: refCode || "None",
+        points: 50,
+        createdAt: new Date().toISOString()
+      }).then(() => {
+        // የጋበዘውን ሰው ነጥብ መጨመር (ካለ)
+        if (refCode) {
+          database.ref('users/' + refCode + '/points').transaction((currentPoints) => {
+            return (currentPoints || 0) + 20;
+          });
         }
 
-ᡕᠵ᠊ᡃ່࡚ࠢ࠘ ⸝່ࠡࠣ᠊߯᠆ࠣ╦╤── 𓆏𓆏, [7/29/2026 4:09 PM]
-// ውጤቱን በገጹ ላይ ማሳየት
-        document.getElementById('userPoints').innerText = points;
-        document.getElementById('myRefLink').innerText = generatedLink;
-        document.getElementById('refBox').style.display = 'block';
-        document.getElementById('regForm').style.display = 'none';
-    });
-</script>
+        // ገጹ ላይ ማሳየት
+        document.getElementById('score').innerText = "50";
+        const myLink = window.location.origin + window.location.pathname + "?ref=" + userId;
+        document.getElementById('userLink').innerText = myLink;
+        document.getElementById('linkBox').style.display = "block";
+
+        alert("በተካካይ ተመዝግበዋል! መረጃዎ በቋሚነት ተይዟል።");
+      }).catch((error) => {
+        alert("ስህተት ተፈጥሯል፦ " + error.message);
+      });
+    }
+  </script>
 
 </body>
 </html>
